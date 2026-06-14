@@ -1,0 +1,256 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+.wrap{direction:rtl;font-family:'Cairo',sans-serif;background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:16px;overflow:hidden;width:100%;}
+.hdr{background:#1B3A6B;padding:18px 16px 14px;}
+.badge{display:inline-flex;align-items:center;gap:5px;background:#E8A020;color:#fff;font-family:'Cairo',sans-serif;font-size:12px;font-weight:700;padding:3px 12px;border-radius:20px;margin-bottom:10px;}
+.hdr h1{color:#fff;font-family:'Cairo',sans-serif;font-size:18px;font-weight:700;line-height:1.4;margin-bottom:4px;}
+.hdr p{color:#90B8E8;font-family:'Cairo',sans-serif;font-size:13px;display:flex;align-items:center;gap:4px;}
+.pbar{background:#E8A020;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;}
+.pbar span{color:#fff;font-family:'Cairo',sans-serif;font-size:12px;}
+.pbar strong{color:#fff;font-family:'Cairo',sans-serif;font-size:15px;font-weight:700;}
+.sec{padding:14px 16px;border-bottom:0.5px solid var(--color-border-tertiary);}
+.stitle{font-family:'Cairo',sans-serif;font-size:11px;font-weight:700;color:var(--color-text-secondary);letter-spacing:0.6px;margin-bottom:10px;display:flex;align-items:center;gap:5px;}
+.stitle i{font-size:14px;color:#1B3A6B;}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.sc{background:var(--color-background-secondary);border-radius:10px;padding:10px;display:flex;align-items:flex-start;gap:8px;}
+.sc i{color:#1B3A6B;font-size:20px;flex-shrink:0;margin-top:1px;}
+.sc-lb{font-family:'Cairo',sans-serif;font-size:11px;color:var(--color-text-secondary);margin-bottom:2px;}
+.sc-vl{font-family:'Cairo',sans-serif;font-size:14px;font-weight:700;color:var(--color-text-primary);}
+.sc-sub{font-family:'Cairo',sans-serif;font-size:11px;color:var(--color-text-secondary);margin-top:2px;line-height:1.4;}
+.hcard{border-radius:10px;padding:10px 12px;display:flex;align-items:flex-start;gap:8px;margin-bottom:8px;background:#E6F1FB;border:0.5px solid #B5D4F4;}
+.hcard i{font-size:18px;flex-shrink:0;margin-top:2px;color:#1B3A6B;}
+.hcard:last-child{margin-bottom:0;}
+.hc-title{font-family:'Cairo',sans-serif;font-size:13px;font-weight:700;color:#0C447C;}
+.hc-sub{font-family:'Cairo',sans-serif;font-size:11px;color:#185FA5;margin-top:2px;line-height:1.5;}
+.brow{background:var(--color-background-secondary);border-radius:10px;padding:10px 12px;}
+.bdir{font-family:'Cairo',sans-serif;font-size:11px;color:var(--color-text-secondary);margin-bottom:3px;}
+.bval{font-family:'Cairo',sans-serif;font-size:13px;font-weight:700;color:var(--color-text-primary);}
+.blen{font-family:'Cairo',sans-serif;font-size:11px;color:#1B3A6B;margin-top:2px;font-weight:500;}
+.dlist{display:flex;flex-direction:column;gap:7px;}
+.ditem{display:flex;align-items:center;gap:10px;padding:9px 10px;background:var(--color-background-secondary);border-radius:10px;}
+.ditem i{color:#1B3A6B;font-size:18px;flex-shrink:0;}
+.dtxt{font-family:'Cairo',sans-serif;font-size:13px;font-weight:700;color:var(--color-text-primary);}
+.dsub{font-family:'Cairo',sans-serif;font-size:11px;color:var(--color-text-secondary);margin-top:1px;}
+.hbox{background:#E6F1FB;border:0.5px solid #B5D4F4;border-radius:10px;padding:10px 12px;display:flex;align-items:flex-start;gap:8px;}
+.hbox i{color:#1B3A6B;font-size:17px;flex-shrink:0;margin-top:2px;}
+.hbox p{font-family:'Cairo',sans-serif;font-size:12px;color:#0C447C;line-height:1.7;}
+.note-row{display:flex;align-items:flex-start;gap:7px;padding:8px 10px;background:var(--color-background-secondary);border-radius:10px;margin-top:8px;}
+.note-row i{color:var(--color-text-secondary);font-size:14px;flex-shrink:0;margin-top:2px;}
+.note-row p{font-family:'Cairo',sans-serif;font-size:11px;color:var(--color-text-secondary);line-height:1.6;}
+.mapbtn{display:flex;align-items:center;justify-content:center;gap:8px;background:#1B3A6B;color:#fff;border-radius:10px;padding:12px 16px;font-family:'Cairo',sans-serif;font-size:14px;font-weight:700;text-decoration:none;width:100%;}
+.mapbtn i{font-size:18px;}
+.ctc{background:#1B3A6B;padding:16px;}
+.ctc-lb{font-family:'Cairo',sans-serif;font-size:11px;color:#90B8E8;letter-spacing:0.6px;margin-bottom:10px;text-align:center;}
+.ctc-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.bcall{display:flex;align-items:center;justify-content:center;gap:6px;background:#fff;color:#1B3A6B;border-radius:10px;padding:12px 8px;font-family:'Cairo',sans-serif;font-size:13px;font-weight:700;text-decoration:none;}
+.bcall i{font-size:18px;}
+.bwa{display:flex;align-items:center;justify-content:center;gap:6px;background:#25D366;color:#fff;border-radius:10px;padding:12px 8px;font-family:'Cairo',sans-serif;font-size:13px;font-weight:700;text-decoration:none;}
+.bwa i{font-size:18px;}
+.foot{padding:10px 16px;background:var(--color-background-secondary);text-align:center;}
+.foot p{font-family:'Cairo',sans-serif;font-size:11px;color:var(--color-text-secondary);line-height:1.6;}
+</style>
+
+<h2 class="sr-only">إعلان بيع عقار — أرض مع مبانٍ وشقتين في العزبة الشيخ عطيوه، مطروح</h2>
+
+<div class="wrap">
+
+  <div class="hdr">
+    <div class="badge"><i class="ti ti-home" aria-hidden="true"></i> للبيع</div>
+    <h1>أرض مع مبانٍ وشقتين<br>العزبة الشيخ عطيوه</h1>
+    <p><i class="ti ti-map-pin" style="font-size:13px;" aria-hidden="true"></i> مركز ومدينة مطروح، محافظة مطروح</p>
+  </div>
+
+  <div class="pbar">
+    <span>السعر</span>
+    <strong>يُحدد عند التواصل</strong>
+  </div>
+
+  <div class="sec">
+    <div class="stitle"><i class="ti ti-ruler-measure" aria-hidden="true"></i> المواصفات الأساسية</div>
+    <div class="g2">
+      <div class="sc">
+        <i class="ti ti-square-rotated" aria-hidden="true"></i>
+        <div>
+          <div class="sc-lb">المساحة الكلية</div>
+          <div class="sc-vl">208 م²</div>
+        </div>
+      </div>
+      <div class="sc">
+        <i class="ti ti-building" aria-hidden="true"></i>
+        <div>
+          <div class="sc-lb">نوع العقار</div>
+          <div class="sc-vl">أرض + مباني</div>
+        </div>
+      </div>
+      <div class="sc">
+        <i class="ti ti-door" aria-hidden="true"></i>
+        <div>
+          <div class="sc-lb">عدد الشقق</div>
+          <div class="sc-vl">شقتان</div>
+        </div>
+      </div>
+      <div class="sc">
+        <i class="ti ti-arrows-horizontal" aria-hidden="true"></i>
+        <div>
+          <div class="sc-lb">الواجهة</div>
+          <div class="sc-vl">16 متر</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="stitle"><i class="ti ti-star" aria-hidden="true"></i> مميزات العقار</div>
+    <div class="hcard">
+      <i class="ti ti-road" aria-hidden="true"></i>
+      <div>
+        <div class="hc-title">واجهتان على شوارع</div>
+        <div class="hc-sub">شارعان بعرض 3 م من الجهتين القبلية والغربية</div>
+      </div>
+    </div>
+    <div class="hcard">
+      <i class="ti ti-bolt" aria-hidden="true"></i>
+      <div>
+        <div class="hc-title">كهرباء متاحة</div>
+        <div class="hc-sub">عدادان مسجلان باسم المالك — شركة البحيرة لتوزيع الكهرباء</div>
+      </div>
+    </div>
+    <div class="hcard">
+      <i class="ti ti-files" aria-hidden="true"></i>
+      <div>
+        <div class="hc-title">مستندات قانونية مستوفاة</div>
+        <div class="hc-sub">عقد بيع موثق + شهر عقاري + كروكي مساحي رسمي</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="stitle"><i class="ti ti-bolt" aria-hidden="true"></i> المرافق المتاحة</div>
+    <div class="g2">
+      <div class="sc">
+        <i class="ti ti-bolt" aria-hidden="true"></i>
+        <div>
+          <div class="sc-lb">الكهرباء</div>
+          <div class="sc-vl">متاحة</div>
+          <div class="sc-sub">عدادان مسجلان — شركة البحيرة</div>
+        </div>
+      </div>
+      <div class="sc">
+        <i class="ti ti-droplet" aria-hidden="true"></i>
+        <div>
+          <div class="sc-lb">المياه</div>
+          <div class="sc-vl">بئر مياه</div>
+          <div class="sc-sub">مشترك مع العقار المجاور</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="stitle"><i class="ti ti-compass" aria-hidden="true"></i> حدود العقار وأطواله</div>
+    <div class="g2">
+      <div class="brow">
+        <div class="bdir">⬆ بحري (شمال)</div>
+        <div class="bval">ملك أحمد يوسف محمود</div>
+        <div class="blen">16 م</div>
+      </div>
+      <div class="brow">
+        <div class="bdir">⬇ قبلي (جنوب)</div>
+        <div class="bval">شارع عرض 3 م</div>
+        <div class="blen">16 م</div>
+      </div>
+      <div class="brow">
+        <div class="bdir">➡ شرقي</div>
+        <div class="bval">ملك البائع</div>
+        <div class="blen">13 م</div>
+      </div>
+      <div class="brow">
+        <div class="bdir">⬅ غربي</div>
+        <div class="bval">شارع عرض 3 م</div>
+        <div class="blen">13 م</div>
+      </div>
+    </div>
+    <div class="note-row">
+      <i class="ti ti-info-circle" aria-hidden="true"></i>
+      <p>البوابة الرئيسية وبئر المياه مشتركان مع العقار المجاور شمالاً</p>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="stitle"><i class="ti ti-files" aria-hidden="true"></i> المستندات القانونية</div>
+    <div class="dlist">
+      <div class="ditem">
+        <i class="ti ti-file-check" aria-hidden="true"></i>
+        <div>
+          <div class="dtxt">عقد بيع رسمي موثق</div>
+          <div class="dsub">مؤرخ 1994/7/28</div>
+        </div>
+      </div>
+      <div class="ditem">
+        <i class="ti ti-building-bank" aria-hidden="true"></i>
+        <div>
+          <div class="dtxt">تسجيل شهر عقاري</div>
+          <div class="dsub">مأمورية مطروح — رقم 6485</div>
+        </div>
+      </div>
+      <div class="ditem">
+        <i class="ti ti-map-pin" aria-hidden="true"></i>
+        <div>
+          <div class="dtxt">كروكي مساحي رسمي</div>
+          <div class="dsub">صادر من الإدارة الهندسية</div>
+        </div>
+      </div>
+      <div class="ditem">
+        <i class="ti ti-layout" aria-hidden="true"></i>
+        <div>
+          <div class="dtxt">مخطط معماري (مسقط أفقي)</div>
+          <div class="dsub">توزيع المباني بالأبعاد</div>
+        </div>
+      </div>
+      <div class="ditem">
+        <i class="ti ti-bolt" aria-hidden="true"></i>
+        <div>
+          <div class="dtxt">عدادا كهرباء مسجلان</div>
+          <div class="dsub">شركة البحيرة لتوزيع الكهرباء، مطروح</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="stitle"><i class="ti ti-shield-check" aria-hidden="true"></i> ضمانات قانونية</div>
+    <div class="hbox">
+      <i class="ti ti-info-circle" aria-hidden="true"></i>
+      <p>العقار خالٍ من أي رهن أو حكر أو وقف. الملكية منقولة عبر مجلس مدينة مطروح وجميع مستندات الشهر العقاري مستوفاة.</p>
+    </div>
+  </div>
+
+  <div class="sec" style="border-bottom:none;">
+    <div class="stitle"><i class="ti ti-map-2" aria-hidden="true"></i> الموقع الجغرافي</div>
+    <a class="mapbtn" href="https://maps.app.goo.gl/2YdJUak9CYvMYA8v6?g_st=iw" target="_blank">
+      <i class="ti ti-map-pin" aria-hidden="true"></i>
+      فتح الموقع على خرائط جوجل
+    </a>
+  </div>
+
+  <div class="ctc">
+    <div class="ctc-lb">للاستفسار والتواصل</div>
+    <div class="ctc-btns">
+      <a class="bcall" href="tel:+201000972101">
+        <i class="ti ti-phone" aria-hidden="true"></i>
+        اتصال مباشر
+      </a>
+      <a class="bwa" href="https://wa.me/201000972101" target="_blank">
+        <i class="ti ti-brand-whatsapp" aria-hidden="true"></i>
+        واتساب
+      </a>
+    </div>
+  </div>
+
+  <div class="foot">
+    <p>جميع المستندات الأصلية متاحة للمعاينة عند التواصل الجاد</p>
+  </div>
+
+</div>
